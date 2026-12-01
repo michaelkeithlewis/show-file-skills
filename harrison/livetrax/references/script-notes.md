@@ -2,6 +2,10 @@
 
 Facts that used to sit in code comments, by script. The scripts in this repo carry no comments.
 
+## scripts/lt_markers.py
+
+- Ardour superclock ticks per second
+
 ## scripts/lt_template.py
 
 - direct outs = virtual soundcheck playback

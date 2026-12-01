@@ -29,14 +29,32 @@ python3 scripts/lt_template.py BASE.template tracks.csv OUT.template --name "Sho
 
 CSV columns (see `examples/tracks.csv`): `name` (unique, no `/`), `inputs` (`5` or `57-58`),
 `playback` (direct-out channels, blank = none), `arm` (default 1), `color` (hex RRGGBB),
-`master` (1 = feed Master), `mute`.
+`master` (default 1 = feed Master; 0 for tracks that would double the stems), `mute`.
+
+Every session gets, by default:
+- **Master summing:** every track feeds Master, so with VSC off the session plays in stereo.
+  A 2-mix track feeds Master muted, for A/B. Record-only board-stem tracks get `master=0`.
+- **Master out patched** to 1-2 on the Mac's own outputs (`--monitor-device`, default
+  MacBook Air/Pro Speakers + External Headphones), plus `--master-out` on interfaces.
+- **Audio connections for every `--device`:** inputs `capture_N`, direct outs `playback_N`.
+- **Song markers** when the session holds a show (below).
+
+```
+python3 scripts/song_markers.py STEMS_DIR --vocal "LEAD VOX" --band KICK --band SNARE --band BASS ...
+python3 scripts/lt_markers.py SESSION.ardour markers.csv        # time,name -> "01 Name" markers
+python3 scripts/lt_sum_master.py SESSION.ardour --skip "2-Mix"   # fix an older session
+```
+`song_markers.py` finds where the band plays (runs.txt) and transcribes the lead vocal
+(vocal.txt, faster-whisper). Name each song from the lyrics, stage talk or the console's
+snapshot list, mark unsure ones `? <lyric hook>`, and write `markers.csv`.
+The session must be closed in LiveTrax while a script writes it.
 
 ## New template (the recipe)
 
 1. Run `lt_dump.py` on any session saved on the record machine. Copy the exact device
    names it prints.
 2. Write the CSV from the input list. A common layout: track N records input N and its
-   direct out goes to output N for virtual soundcheck. Two-mix tracks get `master=1` and no
+   direct out goes to output N for virtual soundcheck. Two-mix tracks get `mute=1` and no
    direct out.
 3. Run `lt_template.py` with every device the template may open on (`--device` repeats).
 4. Run `lt_dump.py` on the output and compare it to the CSV.

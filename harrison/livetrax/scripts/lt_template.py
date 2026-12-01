@@ -12,17 +12,23 @@ CSV columns (header row required):
   playback  direct-out (virtual soundcheck) channels, same form, blank = none
   arm       1 = record-armed (default 1)
   color     hex RRGGBB, blank = LiveTrax default blue
-  master    1 = feed the Master bus (default 0)
+  master    1 = feed the Master bus (default 1: every track sums to Master so the
+            session plays in stereo with VSC off; 0 opts a track out)
   mute      1 = muted (default 0)
 
 Port connections are stored per audio device ("CoreAudio;;<device name>").
 A device not listed with --device opens with every track unpatched, so list
-every interface the template might be opened on.
+every interface the template might be opened on. "Name@-64" shifts every channel
+number for that device only (e.g. a 64-ch DVS subscribed to card 65-128).
 
 Usage:
   lt_template.py BASE.template TRACKS.csv OUT.template --name "Show Name" \
       --device "Dante Virtual Soundcard" --device "<your interface>" \
-      [--master-out 59-60]
+      [--master-out 59-60] [--monitor-device "MacBook Air Speakers" ...]
+
+Master out is always patched to channels 1-2 of the Mac's own outputs (--monitor-device,
+default MacBook Air/Pro Speakers + External Headphones), so stereo playback works
+on the laptop without touching the patch.
 
 BASE must be a template or session that LiveTrax itself saved, with a Master bus and
 at least one mono track. The script clones that mono track for every row. Run
@@ -37,6 +43,7 @@ import time
 import xml.etree.ElementTree as ET
 
 DEFAULT_COLOR = 0x5577D7FF
+MONITOR_DEVICES = ["MacBook Air Speakers", "MacBook Pro Speakers", "External Headphones"]
 
 
 def chans(s):
@@ -67,15 +74,27 @@ def max_id(root):
     return m
 
 
+def split_device(d):
+    """'Dante Virtual Soundcard@-64' -> ('Dante Virtual Soundcard', -64); no '@' = offset 0."""
+    m = re.fullmatch(r"(.+?)@([+-]?\d+)", d)
+    return (m.group(1), int(m.group(2))) if m else (d, 0)
+
+
 def set_ext(port, devices, other):
-    """Replace a port's ExtConnections: one empty entry per device, plus the target."""
+    """Replace a port's ExtConnections: one empty entry per device, plus the target.
+    A device offset shifts the channel number for that device only; a channel shifted below 1 stays unpatched."""
     for e in list(port):
         if e.tag in ("ExtConnection", "Connection"):
             port.remove(e)
     for d in devices:
-        ET.SubElement(port, "ExtConnection", {"for": "CoreAudio;;" + d})
-        if other:
-            ET.SubElement(port, "ExtConnection", {"for": "CoreAudio;;" + d, "other": other})
+        name, off = split_device(d)
+        ET.SubElement(port, "ExtConnection", {"for": "CoreAudio;;" + name})
+        tgt = other
+        if other and off:
+            pre, n = other.rsplit("_", 1)
+            tgt = "%s_%d" % (pre, int(n) + off) if int(n) + off >= 1 else None
+        if tgt:
+            ET.SubElement(port, "ExtConnection", {"for": "CoreAudio;;" + name, "other": tgt})
 
 
 def resize_ports(io, n, track, kind):
@@ -137,7 +156,7 @@ def build_track(proto, row, order, ids, devices, bitslot):
         set_ext(p, devices, "system:capture_%d" % ins[k])
 
     out_io = [i for i in r.findall("IO") if i.get("direction") == "Output"][0]
-    to_master = (row.get("master") or "0").strip() == "1"
+    to_master = (row.get("master") or "1").strip() == "1"
     for k, p in enumerate(out_io.findall("Port")):
         for e in list(p):
             p.remove(e)
@@ -170,13 +189,15 @@ def build_track(proto, row, order, ids, devices, bitslot):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser()
     ap.add_argument("base")
     ap.add_argument("tracks")
     ap.add_argument("out")
     ap.add_argument("--name", required=True)
     ap.add_argument("--device", action="append", required=True)
-    ap.add_argument("--master-out", default="", help="Master output channels, blank = unpatched")
+    ap.add_argument("--master-out", default="", help="Master output channels on --device interfaces, blank = unpatched")
+    ap.add_argument("--monitor-device", action="append", default=None,
+                    help="Mac outputs where Master goes to 1-2 (default: %s)" % ", ".join(MONITOR_DEVICES))
     a = ap.parse_args()
 
     tree = ET.parse(a.base)
@@ -216,7 +237,7 @@ def main():
             pl.remove(c)
         playlists.append(pl)
 
-    feeders = [r["name"] for r in rows if (r.get("master") or "0").strip() == "1"]
+    feeders = [r["name"] for r in rows if (r.get("master") or "1").strip() == "1"]
     m_in = [i for i in master.findall("IO") if i.get("direction") == "Input"][0]
     for k, p in enumerate(m_in.findall("Port")):
         for e in list(p):
@@ -227,6 +248,10 @@ def main():
     m_out = [i for i in master.findall("IO") if i.get("direction") == "Output"][0]
     for k, p in enumerate(m_out.findall("Port")):
         set_ext(p, a.device, "system:playback_%d" % mo[k] if k < len(mo) else None)
+        for d in (a.monitor_device or MONITOR_DEVICES):
+            if d not in a.device:
+                ET.SubElement(p, "ExtConnection", {"for": "CoreAudio;;" + d})
+                ET.SubElement(p, "ExtConnection", {"for": "CoreAudio;;" + d, "other": "system:playback_%d" % (k + 1)})
 
     extra = root.find("Extra")
     if extra is not None:
