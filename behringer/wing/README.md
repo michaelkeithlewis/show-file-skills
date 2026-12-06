@@ -42,6 +42,18 @@ Edit, check it, save it from WING Edit, and load only that save. Do the first lo
 - A generated snapshot loads in WING-Edit with gate and compressor on exactly the channels written and 48V on exactly the channels written. Proven by a load of an 8-channel snapshot (2026-08-23).
 - A stereo Source on an adjacent odd and even pair shows one name on both strips in WING-Edit. Proven by a load (2026-10-18).
 
+### Contributor notes, proven 2026-11-01 to 2026-12-06
+
+- WING-Edit 3.3.3 SAVE + SCOPE writes a top-level `scopes` with strings for ch, aux, bus, main, mtx, dca and `contents`: '+' in, space out, trailing places trimmed. `contents` places 1-15 are CONN, IN, FILTER, DELAY, GATE, DYN, EQ, INS1, INS2, CONFIG, CUST, TAGS, PAN, FDR, MUTE. A plain SAVE writes none (one-change saves); a LOAD with CH 1 in and CH 2 out reset only CH 1 (load).
+- Global safes: SFC, LOCAL OUT 1 and FX 1 save as `setup` place 1, `output.LCL` place 1 and `fx` place 1; PREFS, SRC A 1 and MUTE 1 as `setup` place 3, `source.A` place 1 and `mute` place 1. RESTORE replaces them and LOAD keeps them (WING-Edit 3.3.3 saves).
+- WING-Edit 3.3.3 moves older values onto its steps on load: a release of 152.57 ms to 150.33, a gate hold of 115 ms to 112.2, a 3.0 all-pass of 1023.53 Hz to 1047.12854 (RESTORE and save of 1.12 and 3.0 shows).
+- B160 `comp` ratio stops are 1.1, 1.2, 1.3, 1.5, 1.7, 2, 2.5, 3, 3.5, 4, 5, 6, 8, 10, 20 and 50; B560, RED3, 9000C, BLISS, RIDE, DEQ, SBUS and ECL33 have their own stops (WING-Edit 3.3.3, each model saved at both ends and six mid values).
+- WING-Edit 3.3.3 refuses the token `3CMP`, and the slot keeps the previous RESTORE's model and values (load). This settles the `3CMP` line under "What we don't know".
+- The WING-Edit 3.3.3 delay panel uses 343 m/s and 0.3048 m a foot (load, read on the panel). The 48 kHz half of that line stays open.
+- INIT as a Rack in WING-Edit 3.3.3 saves `creator_model` `wing-rack`, an RCK bank of 40/16/16/16/16, channels 9-24 on Local 9-24 and solo mode STUDIO (the editor's INIT save).
+- On RESTORE WING-Edit 3.3.3 replaces a `plink` 1 send's stored pan with the channel's where the channel's pan moved, and keeps it where the channel sits at centre (load and save).
+- WING names hold 16 characters, and a delay switched in at 0 ms is raised to 0.5 ms (WING-Edit 3.3.3 loads).
+
 ## From the manual and the protocol doc
 
 These come from published documents and are consistent with real snapshots, but no single save moved them.
@@ -81,6 +93,7 @@ These come from published documents and are consistent with real snapshots, but 
 - 2026-10-29, WING-Edit 3.3.3, contributor reading: `DEQ` and `DEQ2` keys and `mode` decoded from the editor page and saves.
 - 2026-08-23, WING-Edit (version not recorded), a generated 8-channel snapshot loaded with gate and compressor lit on channels 1 to 8 and 48V on channels 4 to 6 (`references/editor-acceptance.md`).
 - 2026-10-18, WING-Edit (version not recorded), a stereo Source on an adjacent odd and even pair showed its one name on both strips, while the file kept both typed names.
+- 2026-12-06, WING-Edit 3.3.3, contributor notes: snapshot scope, global safes, step snapping on load, dynamics ratio stops, `3CMP`, delay panel, INIT as a Rack, send pan follow, name length, from saves and loads.
 
 ## Credits
 

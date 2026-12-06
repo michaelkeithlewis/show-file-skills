@@ -129,6 +129,19 @@ Quantum 225 at V2242 (sample session) and V1619 (editor default). The keys and r
 - Quantum 338 V2242 offline editor, one change per save on Ch 1: Mustard Optical attack (1d, 48) and recovery (1d, 49) store 0 slow, 1 medium, 2 fast. The FET ratio button (1d, 4a) stores 0 for ALL, then 1 to 4 for 4, 8, 12 and 20:1; it is one button stepping 4, 8, 12, 20, ALL, and a new FET starts on 4:1. Levelling Amp (1d, 50) stores 0 Compress, 1 Limit. No (1d, 53) cell exists in these saves and the panel has no side-chain emphasis control. Comp type (1d, 0b): Classic 0, FET 4, Optical 5, Levelling Amp 8. A type change sets attack (1d, 11) to the new type's default (FET 0.0008 s, Levelling Amp 0.01 s). Every save moved only its one cell beyond the save stamps.
 - The Quantum 225 offline editor 21.0.2126 refuses a Quantum 112 session under a Quantum 225 name and loads a session built from its own factory session. Proven by the open dialog and a load (2026-10-18).
 
+### Contributor notes, proven 2026-11-01 to 2026-12-06
+
+- Mustard counts legs and a pair keeps or loses it whole: the Quantum 112 editor V2242 with Pulse refused 25 Mustard legs on 14 strips (24 allowed), and its save turned off a stereo strip's Mustard on both legs (load and save, 2026-11-16).
+- A shelf takes Q 0.85 at most: the Quantum 338 editor V2242 rewrote shelves written at Q 3.4 and 4 to 0.85 and kept 0.707 (save).
+- An 8-band bus pass pair (instances 7/6 type 2, 5/4 type 0) is present only in Quantum sessions V1619 to V2025; the Quantum 338 editor V2242 saves a pass written on instance 3 as a low shelf (load and save).
+- Mustard side-chain filter: 03.0 on, 05.1 low cut, 05.0 high cut on modules 29 and 30; the key is module 30 id 16, taken by 29 id 37 and 30 id 37 (Quantum 5 offline editor V2242, one-change saves).
+- Talk to Aux is module 33 id ea, one instance per aux; each aux's talk level is module 12 id 1e, and the editor rebuilds the talkback strip's aux sends from those on load, zeroing them where the levels were 0 (load and save).
+- Stereo input Setup panel: module 1 ids 0a balance, 0b L<>R, 0c M-S, 0f width, 11 DiGiTube bias, plus 1b and 1c; the delay in samples is module 9 id 17; the gang number module 12 id 05 (Quantum 5 offline editor V2242, one-change saves).
+- A V2126 session's 42 library presets resave in the Quantum 338 editor V2242 unchanged and in order, ahead of the editor's own 94 (save).
+- Quantum 7: an SD-Rack on Opto 1.11 is `02 8a` with link `06 0a`, and on Opto 2.11 `02 ca` with link `07 0a`; a DMI AES on DMI 2 of a Quantum 338 is `2b 21` (Quantum 7 and Quantum 338 offline editors V2242, saves).
+- Solos on the Quantum 5: true solo's bus is module 23 id 13 (14 on), headphones id 0f, auto solo id 09; assign level to master fader is a (slot, kind) pair after the `d4` records plus a Solo bank. A file with these set showed every control (Quantum 5 offline editor V2242, saves and a load).
+- The Quantum 5 editor V2242 zeroes head amps and 48V on racks that are offline, on load and save.
+
 ## What we don't know
 
 - Whether a real console processes input paths past the dialog limit: no console test has been run.
@@ -185,3 +198,4 @@ Quantum 225 at V2242 (sample session) and V1619 (editor default). The keys and r
 - 2026-11-09 to 2026-11-12, Quantum 5, Quantum 7 and Quantum 852 V2242 offline programs: the Mustard channel counts read in the Quantum 5 and Quantum 7 Session Structure dialogs; real Quantum 5 and Quantum 852 shows with more than 24 Mustard channels, edited by bytes, loaded and saved with every channel kept; a Quantum 852 session set to 300 inputs and saved. Ported to `references/FORMAT.md`.
 - 2026-10-18, Quantum 225 offline editor 21.0.2126, a Quantum 112 session handed over as a Quantum 225 session was greyed out in the open dialog and would not open, while the Quantum 112 editor opened the same file. A session built from the Quantum 225 editor's own factory session loaded (`references/editor-acceptance.md`).
 - 2026-11-04 to 2026-11-10, Quantum 112 V2242 software, one-change saves and a save-back of recalls on real shows: FX numbers keep a gap, the EngineChannel of a unit changed between a reverb and an effect, inputs on a unit made anew in place, a unit's inputs by Global Scope's Outputs, a safed unit's preset. Ported to `references/scope-and-recall.md`.
+- 2026-12-06, Quantum 5, 7, 112 and 338 offline editors V2242, contributor notes: Mustard legs, shelf Q, the V1619-V2025 bus pass pair, Mustard side-chain filter, talkback, stereo input setup ids, library presets across builds, Optocore and DMI records, solos, offline rack head amps, from one-change saves and loads.

@@ -80,6 +80,30 @@ Not affiliated with Allen & Heath. dLive is a trademark of Allen & Heath. The fi
 and is not documented by the manufacturer. Check every show before it goes near a console. No warranty. Part of
 the dLive field map credits github.com/jaylenjinx/dlive-show-editor.
 
+## What we know
+
+### Contributor notes, proven 2026-11-01 to 2026-12-06
+
+Each line was proven in dLive Director V2.11 offline unless it says otherwise.
+
+- Head amp gain is a 16-bit big-endian word in 1/256 dB: a stored 15.31 dB showed as 15 (one-change save, 2026-10-31). This settles the preamp line under "What we don't know" against the whole-dB reading.
+- A scene that blocks one Recall Filter item differs from one that blocks nothing by that item's one byte (00 to 01), the filter-set flag at 0x146 and the scene-name digits at 0x08-0x0A (one-item scene saves).
+- The surface half (`SurfaceSceneNNN.dat`, 51,766 bytes) has its own 0x146 flag. It holds only SoftKeys, MIDI, Surface I/O, surface controllers and part of the Other tab; no strip item moves it (one-item saves).
+- `StageBoxSceneSafes.dat` (122,093 bytes) and `SurfaceSceneSafes.dat` (580) use the Recall Filter layout 0x147 bytes earlier, 1 meaning safe (five Global Scene Safes saves).
+- Other tab rows sit at scene bytes 0x1C9E7-0x1CA1A: Talkback Groups 0x1C9EB-0x1C9F6, Talkback Current Groups 0x1C9F7, Talkback HPF 0x1C9FC, FX Global Tap 0x1CA00, AMM 0x1CA02, RTA Control 0x1CA17, FX Global Key/Scale 0x1CA18, PAFL Name and Colour 0x1CA19-0x1CA1A. Strip Assigns, Surface Illumination and Soft Rotaries are in the surface file (ten saves).
+- An input's Recall Filter record is 521 bytes from 0x157: Level 0, Mute 1, Pan 2, group assigns 3 + slot, FX and aux sends 67 + 3 x slot, matrix sends 259 + 3 x slot, Main On 451, IEM/Wedge 452, DCAs 453-476, Mute Groups 477-484, UFX sends 485-508, Name and Colour 509, Trim 510, Direct Out 519, ABCD 520 (one-item saves). The send bytes are one triplet per slot, stride 3; the readings in `references/` that differ predate these saves.
+- A mix's Recall Filter record is 518 bytes and the first starts at scene byte 0x105D7 (filter data offset 66,688), in pool order: Level 0, Mute 1, Pan 2, Name and Colour 509, Ext In Trim 510, Insert 511, PEQ 512, Comp 513, Delay 514, NEQ 515, Source Point 516, Group-to-Group Source Point 517 (saves on four bus configurations).
+- FX returns are 510-byte records from 0x189C7 (40 records); FX units at 0x18757 + 2n and +1; FX sends 37 bytes each from 0x18777; UFX units at 0x1CD0B + 2n; UFX sends 37 bytes each from 0x1CD1B; DCAs 3 bytes each from 0x1C987; mute groups 3 bytes each from 0x1C9D0 (scene saves).
+- Scenes written with their filters loaded as written and resaved (two 36-scene shows, loads and resaves), and a blocked Level held across a recall.
+- A dLive scene keeps its own channel names, and a recall puts them back (an 8-scene show, each scene recalled and read on the Processing page).
+- A recall with the Recall Filter open moves an input's patch (`Channel Mapper`) and an FX rack's type and parameters. The input stereo setting is not in a scene: a recall leaves a pair stereo (scenes stored before and after a change, recalled and saved).
+- `MixConfig.dat` [8] 05 is Main 5.1 Surround; 06 LCR+ is file-identical to LCR. A written file of each loaded (saves 2026-11-08, loads 2026-11-10).
+- FX Manager bytes 22-23 are Wet and 24-25 Dry, `0x8000 + 256 x dB`, Off `0000`, default `7C00` (one-change saves and a reload).
+- A channel insert pointing at an FX rack loads: return `1C 00 2(k-1)`, the rack's input records play the insert send, and the rack shows the channel In (load).
+- `Output Socket Polarity` is 481 bytes (version 2), one byte a socket, MixRack Local outs 1-3 at [1]-[3]; `Surface Output Socket Polarity` is 303 bytes with surface Local outs 1 and 8 at [1] and [8]. DX and I/O Port outputs cannot be saved offline (one-change saves).
+- DCA and MCA spill settings are fields 28-34 of the second line of `BankSwitcher.dat`: Spill Active 28, Order 29, Layout 30, banks 31-33, Right to Left 34 (one save a field).
+- `AHFX Send Mixer` is 297 bytes (1 + 8 x 37), and its master at record +0 shows as the UFX send level; the `AHFX Return Mixer` return fader sits at the legs' main section +3 (load).
+
 ## What we don't know
 
 markcarlberg's notes on show Versions 11-14, settings files, talkback groups and actions are in
@@ -113,6 +137,8 @@ with a save-proven fact here, the repo fact stands until a save settles it:
 2026-08-24, Director archives (218 counted), 81,111 name slots hold a bare number and 79,560 of them equal their own channel number. The factory default show holds socket records for inputs 1 to 64 only, so 128 channels written with 48V on came back with 64 on.
 
 2026-09-01, Director archives, stereo inputs are held two ways: a gang table in the scene and an input stereo setting held at archive level outside every scene. The factory default show ships its last five input pairs as stereo.
+
+2026-12-06, Director V2.11 offline, contributor notes: Recall Filter and Global Scene Safes layouts, what a recall moves, head amp 1/256 dB, FX rack Wet and Dry, output polarity and spill fields, from one-change saves, recalls and loads ("What we know").
 
 ## Credits
 

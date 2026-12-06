@@ -25,6 +25,16 @@ Covers CL1, CL3 and CL5. File extension: `.CLF`.
 - A CSV import needs all nine files, or CL Editor shows one error box per missing file. A header-only file raises no box and changes nothing (FORMAT.md 3.4.1, BB-CSV-3).
 - CL Editor 5.8.1 controlled saves placed the input insert, direct out, delay, ATT, gate, comp, EQ and send cells, the mix, matrix, ST and MONO processing and fader cells, and the shared hold and release time ladder (`references/FORMAT.md` 3.8). Read from saves only; no written file has been loaded with them.
 
+### Contributor notes, proven 2026-11-01 to 2026-12-06
+
+- On DANTE outputs the output patch code is MIX n = n, MATRIX n = 24 + n, ST L 33, ST R 34, MONO 35, 0 nothing (CL Editor 5.8.1 saves).
+- An output port's delay is a u32 in 0.01 ms with a 1000.00 ms ceiling (CL Editor 5.8.1 save and load).
+- Channel link groups are one byte a strip, 1-26 = A-Z and 27-40 = a-n, and a linked change lands on every member (CL Editor 5.8.1 saves).
+- Recall safe is console-wide in the setup block, not in the scene; the fade time is one knob in 0.1 s steps (2.0 s is 20) held in every strip (CL Editor 5.8.1 saves).
+- A pair's balance is held on both legs with opposite signs: L20 on a mix pair is +20 and -20 (CL Editor 5.8.1 save).
+- A recall moves each scene's own insert loop, output patch, rack and pair masks (CL Editor 5.8.1, two scenes recalled, saved and compared, 2026-12-06).
+- A Rio head amp gain byte is dB + 6 in 1 dB steps (CL Editor 5.8.1 save).
+
 ## What we don't know
 
 - A console load of a written file: not tested. Only the editor has loaded these files.
@@ -44,3 +54,4 @@ Covers CL1, CL3 and CL5. File extension: `.CLF`.
 - 2026-09-19, CL Editor 5.8.1, controlled saves placed input processing, sends and the mix, matrix, ST, MONO and DCA master cells (`references/FORMAT.md` 3.8).
 - 2026-09-01, CL Editor (version not recorded), colours translated from another desk showed wrong when the palette was wrong: purple and green swapped, white as blue, yellow as cyan, only red held. The palette read back holds off, purple, cyan, red, green and blue (`references/editor-acceptance.md`).
 - 2026-08-04, CL1 console, 48V can be held back on recall by the desk's recall-safe settings even when the file says on.
+- 2026-12-06, CL Editor 5.8.1, contributor notes: output patch codes, output port delay, link groups, recall safe and fade, pair balance, what a recall moves, Rio head amp, from saves, recalls and loads.

@@ -150,6 +150,20 @@ SD12 at V2242 (editor default) and V1619 (sample session). The keys and rules ar
 - Live edits on sessions with 3 snapshots were kept at both builds, and section 210 stayed as it was.
 - Sessions saved by the SD7, SD8, SD9, SD10 and SD11 offline editors re-export byte-identical when nothing is edited. Proven by byte compare of 11, 4, 10, 10 and 79 files (2026-10-18).
 
+### Contributor notes, proven 2026-11-01 to 2026-12-06
+
+- At 96 kHz a D-Rack on one MADI port carries Mic 1-28 (32 at 48 kHz): the SD11 editor's 96 kHz restructure and the SD9's factory 96 kHz session patch Mic 1-28 only, and a session written with inputs on Mic 30 and 32 loaded in the SD11 editor with those channels unpatched, their head amp gains kept. On two MADI ports nothing is cut (SD11 and SD9 offline editors V2242, saves and a load, 2026-11-17).
+- The SD8 offline editor V2242 refuses a session with 24 matrix inputs ("cannot be used on this console") and loads one with 16 (loads).
+- The SD8 offline editor V2242 saves a shelf written on an input's EQ band 3 as a bell (load and save). This answers the shelf rule on the SD8, listed under "What we don't know".
+- On the SD8 a bus high or low pass lives in module 7 (instance 1 high, 0 low; 03 on, 05 frequency); the SD8 editor V2242 saves one written in EQ band 1 as a low shelf, and keeps the module 7 one (two loads and saves).
+- A bus kind holds only the safes its panel offers: from a file with all eleven on, the SD8 editor V2242 cleared f3, f7 and fa on every aux, f7 on every group, and f2, f3, f7 and fa on every matrix output (load and save).
+- Device types in section 246: 04 is the D-Rack and 05 the SD-MiNi (SD12 offline editor V2242, one unit added a save). An Orange Box on Opto 1.11 is `08 2a 39` with link `06 0a`; a DMI Dante on DMI 2 is `2f 11 40` with link `05 01` (saves).
+- An SD-Rack on Opto 2.11 of an SD7 is connection `4a`, link `07 0a`, mode 0 (SD7 offline editor V2242 save).
+- A new SDfx unit's label byte +84 is its engine: reverbs from 0x40, other units from 0, each next one 2 on in slot order; a fresh unit's recall safe is 0 (SD12 offline editor V2242, four units added and saved; the Quantum 338 editor resaves it the same).
+- SDfx reverb controls: 2e early reflections, 0f pre-delay, 14.1 low filter, 14.0 high filter, 37 high damping, 12 decay, 01 dry/wet. Simple Delay: 02 time, 03 feedback, 06 low pass, 56 join global tap (0 off, 1 to 6) (SD12 offline editor V2242, one-control saves).
+- Snapshot scope on the SD12: ticking Ch 1's EQ off Recall Scope sets only that pool module's header byte 52 to 04, and a store with no scope change leaves it clear (SD12 offline editor V2242, store and save).
+- A 4-band EQ on an 8-band bus goes on the post-insert set (instances 3-0): the SD10 editor turned a high shelf written on the pre-insert set (7-4) into a low pass (SD10 offline editor V2242, load and save).
+
 ## What we don't know
 
 - Whether a real console processes input paths past the dialog limit: no console test has been run.
@@ -196,3 +210,4 @@ SD12 at V2242 (editor default) and V1619 (sample session). The keys and rules ar
 - 2026-08-13, SD8 desk-written show (editor version not recorded), channel names are stored as number, colon, name. A tool that compares the stored name with the shown name sees a rename on every channel of an untouched show (`references/editor-acceptance.md`).
 - 2026-10-18, SD7, SD8, SD9, SD10 and SD11 offline editors (versions not recorded), sessions saved by each editor (11, 4, 10, 10 and 79 files) re-export byte-identical with no edit.
 - 2026-11-11, SD10 V2242 offline program: a Quantum 112 show written for the SD10 broke five strips (black EQ graphs, an access violation opening the EQ). Of twelve files written to find the cause, the eight with the Mustard view (2) in the bank broke and the four with 0 worked. SD12 and SD9 V2242 programs: the same banks loaded and were kept on save. Ported to "Fader banks" above and to `references/engine-findings.md`.
+- 2026-12-06, SD7, SD8, SD9, SD10, SD11 and SD12 offline editors V2242, contributor notes: 96 kHz MADI rack size, SD8 matrix inputs, shelves and bus filters, per-kind safes, device types, SDfx label engine and controls, snapshot scope byte, 8-band bus sets, from one-change saves and loads.
