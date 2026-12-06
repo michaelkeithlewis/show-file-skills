@@ -51,7 +51,7 @@ Each line says how it was proven. Details and offsets are in `references/FORMAT.
 - Recall Filter: 8-byte records per strip block from section 12 body +0x574, every item's bits placed; 0x15564 is 01 on every filtered scene (SQ MixPad 1.6.1, 79 one-item scene saves, 2026-12-01). This answers the "meaning unknown" byte in `references/FORMAT.md`.
 - The Global Filter is the same layout at the NVDATA section 12 body (0x14A7C), and a scene holds no copy of it (SQ MixPad 1.6.1 save, 2026-12-01).
 - A written scene filter recalled with its pages as written, and a written Global Filter showed as written (SQ MixPad 1.6.1 loads, 2026-12-04).
-- A recall moves an input's patch, an FX rack's type and parameters, a mix insert, and a pair's width; the width only where the Global Filter allows Input Stereo (SQ MixPad 1.6.1, scenes recalled and saved, 2026-12-06).
+- A recall moves an input's patch, an input's insert, an FX rack's type and parameters, and a pair's width; the width only where the Global Filter allows Input Stereo (SQ MixPad 1.6.1, scenes recalled and saved, 2026-12-06).
 - With two AMMs, slots 1-24 are AMM 1's and 25-48 AMM 2's (SQ MixPad 1.6.1 save, 2026-11-01).
 - The 96-byte table after section 7 holds FX 1-8's feeds as `[u16 source][type]`, 15 an FX send and 05 a strip insert send; putting a rack on an insert feeds it and unpatches its FX return (kind 16) (SQ MixPad 1.6.1 save, 2026-11-01).
 - A mix's Ext In source is its own block's +0x18 socket and +0x1A kind (1 Local, 2 SLink, 3 USB, 4 I/O Port) (SQ MixPad 1.6.1 saves, 2026-11-14).
