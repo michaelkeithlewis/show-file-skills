@@ -46,6 +46,21 @@ Each line says how it was proven. Details and offsets are in `references/FORMAT.
 - Peak Limiter 76 ratio codes 01-03 are 4, 8 and 12:1; Tube Stage modes 0-5 are all save-proven; Input to PAFL Source codes are 0 Post Preamp, 2 Post PEQ, 3 Post Delay/AMM, 4 Post Compressor; gang attribute bits 0-11 are placed, and only inputs can be ganged (SQ MixPad 1.6.1 saves, `references/FORMAT.md`).
 - A generated show loads in MixPad. Proven by an editor run (2026-10-15). No generated show has been loaded on a physical SQ.
 
+### Contributor notes, proven 2026-11-01 to 2026-12-06
+
+- Recall Filter: 8-byte records per strip block from section 12 body +0x574, every item's bits placed; 0x15564 is 01 on every filtered scene (SQ MixPad 1.6.1, 79 one-item scene saves, 2026-12-01). This answers the "meaning unknown" byte in `references/FORMAT.md`.
+- The Global Filter is the same layout at the NVDATA section 12 body (0x14A7C), and a scene holds no copy of it (SQ MixPad 1.6.1 save, 2026-12-01).
+- A written scene filter recalled with its pages as written, and a written Global Filter showed as written (SQ MixPad 1.6.1 loads, 2026-12-04).
+- A recall moves an input's patch, an input's insert, an FX rack's type and parameters, and a pair's width; the width only where the Global Filter allows Input Stereo (SQ MixPad 1.6.1, scenes recalled and saved, 2026-12-06).
+- With two AMMs, slots 1-24 are AMM 1's and 25-48 AMM 2's (SQ MixPad 1.6.1 save, 2026-11-01).
+- The 96-byte table after section 7 holds FX 1-8's feeds as `[u16 source][type]`, 15 an FX send and 05 a strip insert send; putting a rack on an insert feeds it and unpatches its FX return (kind 16) (SQ MixPad 1.6.1 save, 2026-11-01).
+- A mix's Ext In source is its own block's +0x18 socket and +0x1A kind (1 Local, 2 SLink, 3 USB, 4 I/O Port) (SQ MixPad 1.6.1 saves, 2026-11-14).
+- A lone 0F output record on a stereo mix plays its left leg; SLink and USB tie lines use patch kinds 02 and 03 (SQ MixPad 1.6.1 saves, 2026-11-01).
+- Gate and compressor key lists hold inputs, groups, auxes, LR and matrices, no FX return, each as `[u16 block][0D]` (SQ MixPad 1.6.1 saves, 2026-11-01).
+- FX return fader, mute and send to Aux 1 each move alone (SQ MixPad 1.6.1 saves, 2026-11-01).
+- A mix's trim at +0x144 moved alone on an aux, a group and LR (SQ MixPad 1.6.1 saves, 2026-10-31).
+- The FX global tap is a u16 in ms at 0x15F0C, at the same place in scenes (SQ MixPad 1.6.1 save, 2026-11-17).
+
 ## What we don't know
 
 - PEQ band 4 type codes. Files hold 00, 07 (with gain, at 2.9-20 kHz) and 0A (gainless), read as bell, high shelf and low pass. MixPad 1.6.1 has no band 4 type control, so no save can set it. Unconfirmed.
@@ -83,6 +98,8 @@ Each line says how it was proven. Details and offsets are in `references/FORMAT.
 2026-11-07, SQ MixPad 1.6.1, one-change saves placed the Peak Limiter 76 ratio codes, all six Tube Stage modes, the Input to PAFL Source codes and every gang attribute bit (`references/FORMAT.md`).
 
 2026-10-15, SQ MixPad (version not recorded), a generated SQ show was accepted; a no-edit round trip of a show saved on a physical SQ is byte-identical and keeps the show's own scene label (`references/editor-acceptance.md`).
+
+2026-12-06, SQ MixPad 1.6.1, contributor notes: Recall Filter and Global Filter, what a recall moves, AMM slots, FX feed table, Ext In source, key lists and the global tap, from one-change saves, recalls and loads.
 
 ## Credits
 

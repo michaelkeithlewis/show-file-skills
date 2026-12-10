@@ -34,6 +34,13 @@ X32-Edit, check it, save it from X32-Edit, and load only that save. Do the first
 - Firmware 2.7 scenes put the channel blocks last and firmware 4.0 scenes put them first. Proven by five desk-written scenes that round-trip byte-identical in their own order.
 - A partial scene loads in X32-Edit, and channels it has no records for keep the editor state. Proven by a load (2026-08-23).
 
+### Contributor notes, proven 2026-11-01 to 2026-12-06
+
+- X32-Edit 4.3.0 refuses chorus, flanger, the pitch shifters, rotary and Stereo Delay in racks 5-8 as it refuses the reverbs, and keeps the rack's earlier type with no message (saves).
+- X32-Edit 4.3.0 saves effect values on its own steps: pre-delay in 2 ms steps (0-200 ms), decay log on 50 steps, high cuts log 200 Hz-20 kHz on 50, low cuts log 10-500 Hz on 50; a value between steps goes to the nearer, a tie upward (saved racks).
+- X32-Edit 4.3.0 takes a linked pair's send on and level from the even half: a file with only the odd half's send set came back off (load and save).
+- An effect type change resets the rack's parameters to that type's defaults (X32-Edit 4.3.0 save).
+
 ## From the protocol doc and the manual
 
 These come from published documents and are consistent with real scenes, but no single save moved them.
@@ -68,6 +75,7 @@ These come from published documents and are consistent with real scenes, but no 
 - 2026-08-13, X32-Edit (version not recorded), a generated scene that lists the global sections before the channel blocks loaded with all channel processing discarded and no error (`references/editor-acceptance.md`).
 - 2026-08-14, X32 and M32 firmware 2.7 and 4.0, desk-written scenes: 2.7 puts the channel blocks last and 4.0 puts them first, and five scenes covering both orders round-trip byte-identical when the source order is kept.
 - 2026-08-23, X32-Edit (version not recorded), a generated partial scene showed names, colours, a pair badge and EQ, gate and compressor on the channels it carried, and the editor kept its own state on the rest.
+- 2026-12-06, X32-Edit 4.3.0, contributor notes: racks 5-8 refusals, effect steps, linked pair sends, type change resets, from saves and loads.
 
 ## Credits
 

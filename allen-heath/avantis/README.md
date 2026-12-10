@@ -54,6 +54,22 @@ details.
   - The file holds 16 `FX Manager NN` records, but Director offers 12 standard racks (FX returns 1-12, FX sends 1-8), so records 13-16 go unused. A rack record runs `05 02 00`, the FX type (00 Empty Rack, 03 SMR Reverb), then an 18-character name, space-padded, then `00 7C 00 7C 00`. Store New capped a 26-character name at 18 (`ABCDEFGHIJKLMNOPQR`); a recalled preset stored as "Chamber Small" plus five spaces.
   - Show names: the Store Show keyboard stops at 16 characters. Shows named with 15 and 16 characters stored, recalled and showed in full under Utility > Status "Last Show". The name is only the file name; it is not inside the show. `references/console-safety.md` still says 14 and is left as it is.
 
+### Contributor notes, proven 2026-11-01 to 2026-12-06
+
+- Avantis Director V1.30 offline: mono groups + FX sends + auxes + matrices (a stereo bus counts 2), plus 2 for each PAFL past the first, must total 38 or fewer, with LR on top. A layout over that budget was not kept (Director loaded the blank's buses); the same show re-planned to 38 legs loaded with every named mix on its bus (Mixer Config page and loads, 2026-12-03).
+- Avantis Director V2.02 offline shows the same 38-leg counters, caps FX sends at 12, and loaded a 52-leg-plus-LR layout (load, 2026-12-03).
+- The Recall Filter is one byte per item with a filter-set flag at 0x146; Director writes the header's bus-configuration copy only beside a filter. Scene records are 456 bytes on V2.02 and 432 on V1.30; the Global Scene Safes files (V2.02 85,145 and 280 bytes, V1.30 76,912 and 278) use the filter layout (Avantis Director V2.02 and V1.30, one-item saves, 2026-12-02 and 12-03).
+- A written 35-scene show loaded in Director V2.02 with each scene's filter page as written, and resaved byte for byte (load and resave, 2026-12-03).
+- A recall with the filter open moves each input's patch and each FX rack's type; input stereo stays show-wide (Avantis Director V2.02, scenes stored, recalled and saved, 2026-12-06).
+- `Embedded Scene Recall` is a scene's last block: `01`, scene u16 BE, delay u16 BE in 1/256 s, unit; header byte 0x147 is 1 on scenes that hold it (Avantis Director V2.02 save, 2026-11-12).
+- `DCA Levels and Mutes` records are `[mute][fader to zero][s16 level]` (Avantis Director V2.02, one-change save, 2026-11-12).
+- In LCR mode an input's main section +0 is the C assign, and there is no per-input C level byte, so +9..10 is not one (Avantis Director V2.02 saves, 2026-11-12).
+- Soft key records for Mute, PAFL, Tap Tempo, Scene Go, Talkback and Mute Group keys (Avantis Director V2.02, three saves, 2026-11-12).
+- A cue list is `<name>.cue` plus `Cuelist.dat` (`01`, a u16 LE per cue); a cue is its slot less one (Avantis Director V2.02 save, 2026-11-12).
+- Director's own store zeroes padding after name NULs and a few spare bytes, so a store of the unchanged factory show shows them as differences (Avantis Director V2.02, 2026-11-12).
+- Output source type `1B` (Mono Wedge) takes index 0 only: `1B 00 01` stopped Director at recall with "SourceType out of range: Type 27, Num: 1" (Avantis Director V2.02 load, 2026-11-06).
+- `Ultra FX Send Mixer` (1 + 8 x 29 bytes) and `Ultra FX Return Mixer` loaded as written: a send at -0.1 dB and a return at -7.3 dB read back (Avantis Director V2.02 load, 2026-11-04).
+
 ## What we don't know
 
 - Compressor model 10: these notes call it CompStortion, and the dLive notes call it the Distressor (`../dlive/references/format-processing.md`). The byte layout is not compared yet.
@@ -93,6 +109,8 @@ details.
 2026-10-30, Avantis Director V1.30 and V2.01: field map additions contributed by markcarlberg (pull request #2), merged into `references/` under "markcarlberg, pull request #2" headings.
 
 2026-11-07, Avantis Director V2.01 offline: one-change saves settled the PEQ width coding, the FX rack count and name length, and the 16-character show name limit.
+
+2026-12-06, Avantis Director V1.30 and V2.02 offline, contributor notes: Recall Filter and Global Scene Safes, what a recall moves, the V1.30 bus budget, Embedded Scene Recall, DCA, LCR, soft key and cue list records, from one-change saves, recalls and loads.
 
 ## Credits
 

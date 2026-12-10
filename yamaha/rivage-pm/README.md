@@ -39,6 +39,23 @@ Covers PM3, PM5, PM7 and PM10. File extension: `.RIVAGEPM`.
 - `BusType` FIXED, the matrix `Delay.Time` in microseconds and a matrix pan knob that writes nothing were placed by controlled saves in PM Editor 7.1.0 (`references/rivage-fields.md`).
 - RIVAGE PM Editor loads a generated file and the surface shows the generated names, IN1 to IN144. Proven by two discriminating loads against a renamed control (2026-08-23).
 
+### Contributor notes, proven 2026-11-01 to 2026-12-06
+
+- With the Rack Allocation recall safe on (`EN00/stup/RackAllocation/RecallSafe.On`), a recall leaves an input's insert return and the output that plays its insert send alone; with it off the current mix matched the scene with 0 differences (PM Editor V7.20, recall, Save All, compared, 2026-12-06).
+- A recall lands head amps, output patch, effects and pairing: the current mix matched the stored scene with 0 differences, against 2,121 before the recall (PM Editor V7.20, two recalls, Save All, 2026-12-06).
+- Scene FOCUS cells are bits of `EN00/sinf/Focus`: an input's EQ cell sets `EQ`, `EQParam`, `EQTheatreSelect` and `Filters`; FADER sets `Fader` alone; ALL sets `All` and every cell (PM Editor 7.2 saves).
+- A scene's `#MMS FILTER` sections are all 00 with FOCUS off and all FF with FOCUS on, whatever cells are lit (PM Editor 7.2 saves). This settles the FILTER-mask line under "What we don't know".
+- RECALL SAFE columns, one lit per strip with SAFE on and ALL off: PATCH sets `ChannelPatch`; HA sets the head amp's gain, SILK, phase and MS decode; D.GAIN PHASE sets `Phase` and `ChannelGain`; DYN 1 sets `Dynamics[0]`, `DynamicsParam[0]` and `DynamicsTheatreSelect[0]`; DELAY `Delay`; INS 1 `Insert[0]`; PAN `PanRouting`; TO ST `PanRoutingToStereo`; CH ON and FADER their own cells (PM Editor 7.2 saves, 2026-11-23).
+- A MIX row with SAFE on lights `BusType` with every column, so no column owns it (PM Editor 7.2 saves).
+- Input insert point codes: PRE FILTER 30, PRE EQ 50, PRE DYN1 60, PRE DYN2 70, PRE FADER 100, POST ON 120; 110 shows as PRE FILTER (PM Editor 7.2 saves).
+- `EN00/stup/WordClock.Source` takes "INT44100", "INT48000", "INT88200" and "INT96000" (PM Editor 7.2 saves).
+- An MY card input is word `0x028` with sub-code 8 x (slot - 1); its output is `EN00/proc/MY[s]/OutputPort[p]` (PM Editor 7.2 saves and a load).
+- `stup/CustomFader[0].Mode` 0 is USER SETUP MODE and 1 SCENE MODE (PM Editor 7.2 save and load).
+- THEATRE unit mode keeps banks A-D in `EN00/stup/InputChannel[n]/PEQ/Bank[0..3]` (PM Editor 7.2 save).
+- An output port's delay is `Delay.On` and `Delay.Time` in microseconds: 250 ms is 250000 (PM Editor 7.2 save). This settles the output port `Delay.Time` units line under "What we don't know".
+- A Premium Rack unit on a strip's Insert 2 loads and shows on Insert 2 A while Insert 1 holds a graphic EQ or a loop (PM Editor 7.2 load).
+- An input patched onto an RY16-DA loads unpatched with no head amp (PM Editor 7.2 save).
+
 ## What we don't know
 
 - Every value in the file: refused until a reader for its sections exists.
@@ -84,3 +101,4 @@ Covers PM3, PM5, PM7 and PM10. File extension: `.RIVAGEPM`.
 - 2026-09-06, V7.10, controlled saves in PM Editor 7.1.0 placed `BusType` FIXED and the matrix delay; a matrix pan knob wrote nothing (`references/rivage-fields.md`).
 - 2026-08-23, RIVAGE PM Editor (version not recorded), a file with channel 1 renamed KICK flipped the surface to KICK on factory defaults, then a generated file flipped it to IN1 to IN144 (`references/editor-acceptance.md`).
 - 2026-10-17, RIVAGE PM Editor (version not recorded), channel capacity follows the DSP: 144 on DSP-R10 and CSD-R7, 120 on DSP-RX, 288 on DSP-RX-EX; PM3, PM5 and PM10 export as DSP-R10 and PM7 as CSD-R7.
+- 2026-12-06, PM Editor V7.20, contributor notes: the Rack Allocation recall safe, what a recall moves, scene FOCUS and FILTER, RECALL SAFE cells, insert points, word clock, MY cards, output port delay units, from one-change saves, recalls and loads.

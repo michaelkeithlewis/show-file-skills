@@ -32,6 +32,22 @@ Covers DM7 and DM7 Compact. File extensions: `.dm7f` and `.dmxf`.
 - DM7 Editor 1.7 controlled saves (V1.73 layout): Legacy Comp ratio inf = 255; Diode Bridge ratio steps 1.5 to 20:1 = index 0 to 6; FET Limiter word 6 = 10 x (input dB + output dB); mix, matrix and stereo insert send kinds 0x13E, 0x140 and 0x142; the Rev. HD Hall word laws including the reverb time index; delay times in ms x10; An. Delay Modern's delay curve (`references/dm7-fields.md`).
 - The DM7 Editor V1.7.5 offline does not respond to the +48V and phase buttons, so neither can be set or captured offline. Proven by repeated clicks with before and after screens (2026-08-03).
 
+### Contributor notes, proven 2026-11-01 to 2026-12-06
+
+- With the Rack Allocation recall safe on (`SET/RackAllocation/RecallSafe.On`), a recall leaves each input's insert return patch and the OMNI OUT port that plays its insert send at their previous values; with it off the same recall moves both (DM Editor 2.0, a two-scene file recalled, saved and compared, the safe the only change, 2026-12-06).
+- With that safe on, a recall changes an effects rack's settings but not its type: a rack stayed a Stereo Delay where the scene held a Rev. HD Hall; with the safe off it became the Rev. HD Hall (DM Editor 2.0 recalls, saved and compared, 2026-12-06).
+- A recall moves each input's patch and Rio head amp and every Dante output that plays a mix or matrix, with the Rack Allocation safe on (DM Editor 2.0 recall, saved and compared, 2026-12-06).
+- A scene's FOCUS switch is `Scene/Focus.On` (0 recalls everything); each strip row has its own `Focus.On`: row off recalls nothing, row on recalls its lit cells, ALL the whole strip (DM Editor 2.0, one-change saves and recalls).
+- Input FOCUS buttons set these cells: Patch `ChannelPatch`, Name `ChannelName`, HA `HeadAmp` gain, MS decode and phase, D.Gain `ChannelGain` and `Phase`, EQ `Filters`, `EQ`, `EQTheatreSelect` and `Proc`, Fader `Fader`, CH ON `ChannelOn` (DM Editor 2.0, one button lit per strip, saved).
+- The scene list lamp word `Scene/Focus/DM7.Target` uses two bits a lamp: HA 0x0C, In Patch 0x30, Out Patch 0xC0, In 0x300, Out 0xC00, DCA 0x3000, Others 0xC000 (DM Editor 2.0 saves).
+- Device Mount writes `IOUnit[n]` with `DeviceLabel`, `DeviceMount` 1, `InPortNum`, `OutPortNum`, `MeterType` and `ModelName`; `OutPortNum` is the box's inputs sent on Dante (DM Editor 2.0, one mount a save).
+- The Dante patch's unit field is the unit's place in the mount list, from 1: DANTE 65 from the fourth unit's input 1 wrote 0x44004000 (DM Editor 2.0 save). This settles the "unit + 1" line under "What we don't know".
+- PORT TO PORT writes the input port's own code on the output: OMNI OUT 5 from OMNI IN 3 wrote 0x01401002 (DM Editor 2.0 save).
+- USB program change Tx and Rx are `Setup/MIDI/ProgramChange.Tx` and `.Rx`; channel 1 number 5 to scene 1.00 is `ProgramNumber[4].Param` "SCENE,A,1.00" (DM Editor 2.0 save).
+- CUE A L is 0x05000000 and CUE B R 0x05000011 on output kind 0x050 (DM Editor 2.0 save, 2026-11-02). This settles the "output kind 0x050" line under "What we don't know".
+- Word clock: Dante 48 kHz moves `WordClock.Source` from "DANTE96000" to "DANTE48000" alone; internal 48 kHz is "INT48000" with `DanteNetwork[0]/Config.EnableSyncToExternal` 1 (DM Editor 2.0 saves).
+- Stereo Delay: SYNC is word 7, NOTE L and R words 8 and 9, BPM word 10, note codes 1-14 (1/32T to 2/1); DM Editor rounds the note time where PM Editor truncates it (editor saves).
+
 ## What we don't know
 
 - A console load of a written file: not tested. Only the editor has loaded these files.
@@ -77,3 +93,4 @@ Covers DM7 and DM7 Compact. File extensions: `.dm7f` and `.dmxf`.
 - 2026-11-05, DM7 Editor 1.7 (V1.73 layout), controlled saves placed Legacy Comp, Diode Bridge and FET Limiter words, output insert send kinds and FX rack word laws (`references/dm7-fields.md`).
 - 2026-08-03, DM7 Editor V1.7.5, a session with channel 1 renamed loaded and showed the new name; offline, the +48V and phase buttons do not respond; the file-open sheet remembers the previous folder, so a scripted load can reload the old file (`references/editor-acceptance.md`).
 - 2026-09-01, DM7 Editor (version not recorded), a real show with mix-bus names not written opened with the factory names Mix 1 to Mix 8.
+- 2026-12-06, DM Editor 2.0, contributor notes: the Rack Allocation recall safe, what a recall moves, scene FOCUS cells and lamps, Dante device mounts and patch unit, PORT TO PORT, program change, word clock and Stereo Delay words, from one-change saves, recalls and loads.

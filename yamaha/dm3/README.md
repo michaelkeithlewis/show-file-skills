@@ -23,6 +23,15 @@ Covers DM3 and DM3 Standard. File extension: `.dm3f`.
 - Confirmed 2026-10-31 in DM3 Editor 3.1: the +48V master is `Setup/PhantomMaster.On` in the current backup. Setup > "+48V Active" off and on, each saved with Save As, read 1, 0, 1 (BB-DM-MASTER (DM3)).
 - Confirmed 2026-10-31 in DM3 Editor 3.1: a written file showed the input patch (IN, DANTE, USB and none), head amp gain and 48V, and HPF on and frequency as written (BB-DM3-READ). The patch picker lists IN 1 to 16, DANTE 1 to 16 and USB 1 to 18. The editor shows 0 for a stored head amp gain outside 0 to +64 dB.
 
+### Contributor notes, proven 2026-11-01 to 2026-12-06
+
+- Compressor knee buttons store `SOFT-5` (Soft), `SOFT-2` (Med, the default) and `HARD` only; no SOFT-1, 3 or 4 is offered (DM3 Editor 3.1 saves). `references/dm3-fields.md` lists SOFT-1 to SOFT-5.
+- Colours are text: Purple, Pink, Red, Orange, Yellow, SkyBlue, Green, and OFF stored as an empty string, Blue the default; no LtGreen or White (DM3 Editor 3.1 saves).
+- EQ band shapes are 0 bell, 1 shelf and 2 pass, the pass on bands 1 and 4 (DM3 Editor 3.1 saves).
+- Chorus and Flange `MOD.DLY` is an index 0-127: 0.1 ms a step to 10.0 ms at 100, 108 is 20.2 ms and 127 is 50.0 ms (DM3 Editor 3.1 save and display).
+- Word clock: the 48 kHz toggle writes `WordClock.Source` "DANTE48000" in place of "INT96000" (DM3 Editor 3.1 save).
+- DM3 Editor offline shows a Dante input's gain as OFFLINE, so it cannot be set or captured offline (DM3 Editor 3.1, editor screen).
+
 ## What we don't know
 
 - All writes: read only. The test that settles the writes is a rename test in DM3 Editor, then the rest.
@@ -55,3 +64,4 @@ Covers DM3 and DM3 Standard. File extension: `.dm3f`.
 - 2026-10-29, DM3 Editor 3.1, markcarlberg's blanks of both models and controlled saves mapped identity, patch, head amp, send, insert and output patch fields (`references/dm3-fields.md`).
 - 2026-10-31, DM3 Editor 3.1, a new session and files written for the test: the +48V master, the input patch, head amp gain and 48V, and the HPF each showed as read. Ported to `references/dm3-fields.md` and `references/FORMAT.md` (section 1.5).
 - 2026-07-29, DM3 Editor 3.0.0, fresh standard-strip exports and same-format channel relocation exports opened with no format error (`references/editor-acceptance.md`).
+- 2026-12-06, DM3 Editor 3.1, contributor notes: knee buttons, colours, band shapes, MOD.DLY index and word clock, from one-change saves.
