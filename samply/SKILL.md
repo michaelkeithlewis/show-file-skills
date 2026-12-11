@@ -177,6 +177,7 @@ and how a Pro Tools bounce gets here, is in `../avid/protools/references/session
 - **"Upload this mix":** one file, no interleave. Ask for the project or folder if not given.
 - **"Here's V2 of <song>":** upload with `--version-of` the song's stack.
 - **"Make an L/R split from these stems":** interleave only. No upload unless asked.
+- **"Put the show (or rehearsal) recording on Samply":** follow `references/show-records.md`: interleave each print feed, upload, stack the mixes, then one range comment per song.
 
 ## When not to use this
 

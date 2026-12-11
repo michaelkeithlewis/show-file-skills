@@ -20,6 +20,11 @@ scripts in this folder.
 - **Housekeeping:** `list-projects`, `list-folders`, `create-folder`, `stack` (a song's
   versions), `rename`.
 - **L/R interleave:** `scripts/interleave_lr.sh LEFT RIGHT OUT.wav` (FFmpeg `join`).
+- **Show records:** a full show as one track with a range comment per song, two print
+  feeds (dry and broadcast) stacked as versions, and rehearsal takes cut into songs by
+  loudness. Song times come from console snapshot markers read out of an Ardour or
+  LiveTrax session. The walkthrough is [`references/show-records.md`](references/show-records.md)
+  (`scripts/show_stack.js`, `show_markers.js`, `session_markers.py`, `song_regions.py`).
 - **Album flow:** `scripts/player.js` builds a gapless Samply Player of several songs
   in a set order, and `scripts/player_check.js` confirms a logged-out listener hears it
   gapless (needs Node and Playwright, and a logged-in Chrome for the first one).
