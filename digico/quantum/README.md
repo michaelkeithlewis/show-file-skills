@@ -23,6 +23,7 @@ Covers Q112, Q225, Q225 Pulse, Q326/338, Q338 Pulse, Q5, Q7 and Q852. File exten
 
 - Verified: the Q225 Mustard cap of 24 and the Q225 V2242 build. On a Q225, a stereo channel uses 2 Mustard instances, and on load the editor turns off the excess in channel order.
 - Quantum 112 inputs, proven on a real console (V2242): a session with 80 inputs, written by bytes, loaded. The same session with 82 inputs was refused on load with "console not supported".
+- Quantum 112 input paths, proven on a real console (V2242, no Pulse): a session with 80 inputs, 2 of them stereo (82 paths), written by bytes, loaded with no message, and the console metered all 82 paths. The load check counts channels, not paths ([`engine-findings.md`](../references/engine-findings.md), "A file over the path limit").
 - Default inputs are fallbacks. The newest baseline's own count wins. Bus budget is mono equivalents (FORMAT.md).
 - Generated Q225 V2242 sessions loaded in the V2242 offline editor and re-saved unchanged. In-place patches (names, HPF, fader, mute) loaded on a real Quantum 2.
 - Pulse models need the Pulse extension on the console, V1742 or newer. Q326 and Q338 share one key.
@@ -144,7 +145,7 @@ Quantum 225 at V2242 (sample session) and V1619 (editor default). The keys and r
 
 ## What we don't know
 
-- Whether a real console processes input paths past the dialog limit: no console test has been run.
+- Input paths past the dialog limit on a console: proven on a real Quantum 112 for 2 paths over (above). How far past the limit a console goes, and the other Quantum models on a console: not tested.
 - Quantum 852 before V1926 and Quantum 112 before V2126: no editor exists. Pulse before V1742: the extension did not exist.
 - The extension option on Q5, Q7, Q852 and Q112: the Enable Console Extensions panels were not opened.
 - Mustard caps: Q225 Pulse, Q338 and Q338 Pulse come from DiGiCo's V1742 release notes, and the Q112's 20 from the V2242.4 release notes (no Q112 session numbers a Mustard channel above 19). The Quantum 852's count was not read in its dialog; its V2242 program kept 31 ("Session Structure limits"). The Quantum 7's 80 is the dialog's figure only: no Quantum 7 file with more than 24 was loaded. No Quantum 5 file past 48 was loaded.
@@ -199,3 +200,4 @@ Quantum 225 at V2242 (sample session) and V1619 (editor default). The keys and r
 - 2026-10-18, Quantum 225 offline editor 21.0.2126, a Quantum 112 session handed over as a Quantum 225 session was greyed out in the open dialog and would not open, while the Quantum 112 editor opened the same file. A session built from the Quantum 225 editor's own factory session loaded (`references/editor-acceptance.md`).
 - 2026-11-04 to 2026-11-10, Quantum 112 V2242 software, one-change saves and a save-back of recalls on real shows: FX numbers keep a gap, the EngineChannel of a unit changed between a reverb and an effect, inputs on a unit made anew in place, a unit's inputs by Global Scope's Outputs, a safed unit's preset. Ported to `references/scope-and-recall.md`.
 - 2026-12-06, Quantum 5, 7, 112 and 338 offline editors V2242, contributor notes: Mustard legs, shelf Q, the V1619-V2025 bus pass pair, Mustard side-chain filter, talkback, stereo input setup ids, library presets across builds, Optocore and DMI records, solos, offline rack head amps, from one-change saves and loads.
+- 2026-12-10, Quantum 112 V2242, a real console and the offline program: a session with 82 input paths (80 inputs, 2 stereo) written by bytes loaded on both. The console metered every path; the program's Session Structure dialog showed 78 inputs and 0 spare processing.

@@ -22,7 +22,9 @@ A file with too many paths loads and re-saves unchanged, because the load check 
 1. The Session Structure dialog opens the file clamped to the limit.
 2. The first Restructure deletes the last mono inputs, as many as the paths are over. The count box skips stereo inputs.
 
-Proven on Quantum 225: a file with 64 inputs, 12 of them stereo (76 paths), opened at 60, and a Restructure with no change deleted inputs 61 to 64. We do not know if a real console processes paths past the limit. No console test has been run.
+Proven on Quantum 225: a file with 64 inputs, 12 of them stereo (76 paths), opened at 60, and a Restructure with no change deleted inputs 61 to 64. The Quantum 112 V2242 offline program opens a file with 80 inputs, 2 of them stereo (82 paths), at 78 inputs and 0 spare processing, not -2, with inputs 79 and 80 still on the surface. Restructure was not run on it.
+
+A real console processes the paths past the limit. Proven on a real Quantum 112 at V2242, without Pulse: the same 82-path file, written by bytes with every input patched to the console's oscillator, loaded with no message, and every input meter showed signal, both sides of the two stereo inputs included. Inputs 1 and 2, made mono on the console, could not be made stereo again: the surface keeps to the limit. Why the engine runs past the limit, and how far, is not known.
 
 ## Header console check
 
