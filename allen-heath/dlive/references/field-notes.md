@@ -15,6 +15,18 @@ Colours: 0 off, 1 red, 2 green, 3 yellow, 4 blue, 5 magenta, 6 cyan, 7 white.
   backwards. One console-saved show has split pairs (left and right far apart, or one side empty), so the
   checker warns on a split pair and does not fail it.
 
+## DX stage boxes and surface local I/O
+
+- DX ports are named in pairs: **DX 1/2** is the first DX port, **DX 3/4** the second. Each port carries 32 sockets.
+- Cascade (hop) a second DX168 off the first one on the same port. The first box is sockets 1-16 on that port and the
+  hopped box is 17-32: a keys box hopped off the drum box on DX 1/2 is DX 1/2 socket 17, 18 and so on. Write it that
+  way on patch sheets ("DX 1/2: 17"), not as "DX 2" or "DX 3/4".
+- C Class CDM MixRacks patch only one DX port (DX 1/2), so two DX168s on a CDM always cascade, 1-16 then 17-32.
+  The DM MixRacks also have DX 3/4.
+- The CTi1500 / C1500 surface has less local I/O than the 12 local sockets the Surface source type allows: 6 XLR in,
+  6 XLR out, 1 stereo AES in and 1 stereo AES out. Plan FOH local patches (talkback, inserts, drives) inside that.
+  Only one stereo AES out, so L/R can go digital to the processor and sub/fill go analog.
+
 ## Mixer config
 
 - Every mono count (mono groups, mono FX sends, mono auxes, mono matrices) must be even. dLive lays mono
