@@ -6,11 +6,14 @@ comes from:
 | Label | Meaning |
 |---|---|
 | desk | Read on a running XR18 over OSC: a value written to the mixer, then the line the mixer prints for that node with `/node`. |
+| saved file | A `.scn` saved with X-AIR-Edit 1.8.1 from the same XR18 state as the desk readings. |
 | unconfirmed | A reading that fits what was seen. Treat it as a guess until a save settles it. |
 
 `/node ,s ch/NN/dyn` makes the mixer answer with one text line: the path, then positional tokens, the same
-grammar as an X32 scene line. Whether a scene saved by the mixer or by X-AIR-Edit prints this line byte for byte
-the same was not checked. (desk; unconfirmed for saved files)
+grammar as an X32 scene line. A scene saved from the same mixer state prints the 16 channel compressor lines
+byte for byte as `/node` answers them, spacing included. (desk, saved file)
+
+The saved scene has no `#...#` header line: it opens with `/config/chlink`. Lines end in LF. (one X-AIR-Edit 1.8.1 save)
 
 ## Channel compressor, `/ch/NN/dyn`
 
