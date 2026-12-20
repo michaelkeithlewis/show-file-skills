@@ -41,6 +41,18 @@ X32-Edit, check it, save it from X32-Edit, and load only that save. Do the first
 - X32-Edit 4.3.0 takes a linked pair's send on and level from the even half: a file with only the odd half's send set came back off (load and save).
 - An effect type change resets the rack's parameters to that type's defaults (X32-Edit 4.3.0 save).
 
+### Desk notes, proven 2026-12-02
+
+One OSC session on a full-size X32, firmware 4.09, X-USB card, no stage box. Each value was written down before it
+was changed and put back after. Details in `references/FORMAT.md` under "On a desk".
+
+- The odd send's tap feeds both buses of a pair, linked or not (meters).
+- `POST` and `GRP` sends follow the strip fader; `IN/LC` and `PRE` do not (meters).
+- Pan follow gives a send the strip's pan on a linked pair, and leaves the stored send pan alone (meters).
+- Bus and main sends to matrices take taps `IN/LC` to `POST` only; the desk ignores `GRP` there.
+- The channel digital trim acts only with HA Gain Split on, and takes ±18 dB (meters).
+- The talkback destination bits for Mix 1-12 (desk screen).
+
 ## From the protocol doc and the manual
 
 These come from published documents and are consistent with real scenes, but no single save moved them.
@@ -57,7 +69,7 @@ These come from published documents and are consistent with real scenes, but no 
 - Older exports may store the ratio as an index into the ratio list. Not seen yet.
 - `/config/solo` token 12 (delay on) is placed by order, not by a save.
 - Whether GRP ignores the stored send level and pan, and whether it follows the strip pan into a linked pair.
-  Not measured on a desk.
+  A desk showed that it follows the strip fader (2026-12-02); level and pan were not measured.
 - The unit of the DLY offset (read as ms).
 - Whether a 2.x or 3.x desk loads a `#4.0#` scene or `AUX/CR` and `AUX/TB` blocks, and whether 4.00-4.05 ignore
   the 4.06 `grp` lines.
@@ -76,7 +88,9 @@ These come from published documents and are consistent with real scenes, but no 
 - 2026-08-14, X32 and M32 firmware 2.7 and 4.0, desk-written scenes: 2.7 puts the channel blocks last and 4.0 puts them first, and five scenes covering both orders round-trip byte-identical when the source order is kept.
 - 2026-08-23, X32-Edit (version not recorded), a generated partial scene showed names, colours, a pair badge and EQ, gate and compressor on the channels it carried, and the editor kept its own state on the rest.
 - 2026-12-06, X32-Edit 4.3.0, contributor notes: racks 5-8 refusals, effect steps, linked pair sends, type change resets, from saves and loads.
+- 2026-12-02, X32 firmware 4.09, X-USB card, no stage box, OSC on a desk: pair taps, GRP and the strip fader, pan follow, matrix send taps, trim and HA Gain Split, talkback bits.
 
 ## Credits
 
-Cross-desk format notes in this folder are by [markcarlberg](https://github.com/markcarlberg). Full list: [Contributors](https://github.com/michaelkeithlewis/show-file-skills#contributors).
+Cross-desk format notes in this folder are by [markcarlberg](https://github.com/markcarlberg). The desk notes from
+an X32 on firmware 4.09 are by [Matías Barrios](https://github.com/matiasbarrios). Full list: [Contributors](https://github.com/michaelkeithlewis/show-file-skills#contributors).

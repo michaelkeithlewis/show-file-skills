@@ -9,6 +9,7 @@ desk research and reading of real files, not save-proven. Each line says where i
 | real files | Consistent across many real scenes, never moved in isolation. |
 | protocol doc | The unofficial X32/M32 OSC Remote Protocol document (4.02 and 4.09-02). |
 | manual | Behringer's X32 quick start guide or X32 RACK manual. |
+| desk | A value written or read over OSC on a running X32, with its effect seen on the desk's screen or meters. |
 | unconfirmed | A reading that fits what was seen. Treat it as a guess until a save settles it. |
 
 `.shw` (show), `.snp` (snippet) and preset files are separate formats and are not covered.
@@ -103,6 +104,24 @@ From real files:
   Both are after the fader.
 - Bus, matrix and main config lines are 3 tokens. LR and M/C names can be empty.
 
+On a desk (X32, firmware 4.09):
+
+- The odd send's tap feeds both buses of a pair, linked or not. Channel 1 sent to unlinked mix buses 11 and 12:
+  with the tap at `IN/LC` both buses metered the same as the channel, and with `POST` both followed the channel
+  fader and went silent with it down. The even send has no tap of its own. (desk)
+- `POST` and `GRP` follow the strip fader, `IN/LC` and `PRE` do not. Moving channel 1's fader from +2 to -10 dB
+  dropped its `POST` and `GRP` sends by 12 dB and left the other two where they were. (desk)
+- Pan follow is the switch that gives a send the strip's pan. On linked mix buses 11-12, tap `POST`: with pan
+  follow off, panning the channel from left to right did not change the split between the two buses; with it on,
+  the channel hard left reached only bus 11 and hard right only bus 12. The stored send pan did not change.
+  (desk)
+- A bus or main send to a matrix takes taps 0 to 4 only (`IN/LC` to `POST`). The desk ignores a 5 or a 6 there
+  and keeps the previous tap, so `GRP` exists on input strips only. (desk)
+- The channel digital trim only acts while HA Gain Split is on (`/-prefs/haflags` bit 1, a preference, not in
+  the scene). With it on, switching channel 1's trim between +18 and -18 dB moved its level by about 30 dB; with
+  it off, the level did not move. The desk accepted and read back ±18 dB, not the ±12 dB the manual gives for
+  card inputs. (desk)
+
 ## Enumerations
 
 - Colour codes: `OFF RD GN YE BL MG CY WH`, plus inverted forms with an `I` suffix (seen as `MGi`). Colour is
@@ -132,6 +151,8 @@ From real files:
 An X32 bus has no mode. Each input strip picks one tap per bus pair. `GRP` assigns the strip to the pair after
 its fader and pan. A pair that takes GRP assigns from some strips and level sends from others behaves as a mix
 bus. (real files)
+
+A desk showed that a GRP send follows the strip fader (see "On a desk" above).
 
 Unconfirmed: that the stored send level and pan of a GRP send do nothing. GRP sends are nearly always stored at
 `-oo`, which fits, but it was not measured on a desk.
@@ -203,6 +224,8 @@ and PFL dim are save-proven by X32-Edit saves. Token 12 is placed by order only 
 destination map printed high bit first: the rightmost bit is bus 1, bits 1-16 buses, bit 17 LR, bit 18
 (leftmost) M/C. The dim amount is `/config/solo` token 9. Save-proven by X32-Edit saves. The protocol doc orders
 the three as level, latch, dim; the saves show level, dim, latch.
+A desk agrees on the bus bits: with A's map at 63 its screen showed Mix 1-6, and with B's at 2055 Mix 1-3 and
+Mix 12. The LR and M/C bits were not checked there. (desk)
 
 **Oscillator**: `/config/osc` holds level (-90 to +10 dB), f1, f2, select (`F1`/`F2`), type
 (`SINE PINK WHITE`), destination 0-25 (mix buses 1-16, L, R, L+R, M/C, matrices 1-6). Whether it is switched on
