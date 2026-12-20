@@ -1,0 +1,41 @@
+# X-Air scene format
+
+Notes on the X-Air scene (`.scn`) text. Only the channel compressor is covered so far. Each line says where it
+comes from:
+
+| Label | Meaning |
+|---|---|
+| desk | Read on a running XR18 over OSC: a value written to the mixer, then the line the mixer prints for that node with `/node`. |
+| unconfirmed | A reading that fits what was seen. Treat it as a guess until a save settles it. |
+
+`/node ,s ch/NN/dyn` makes the mixer answer with one text line: the path, then positional tokens, the same
+grammar as an X32 scene line. Whether a scene saved by the mixer or by X-AIR-Edit prints this line byte for byte
+the same was not checked. (desk; unconfirmed for saved files)
+
+## Channel compressor, `/ch/NN/dyn`
+
+Token order from 0 after the path: on, mode, detector, envelope, threshold, ratio, knee, makeup gain, attack,
+hold, release, mix, key source, auto. Factory line on firmware 1.26:
+
+`/ch/16/dyn OFF COMP PEAK LOG 0.0 3.0 1 0.00 10 10.0 151 100 SELF OFF`
+
+Each value below was written as an OSC float from 0 to 1 (an integer for ratio) on one channel and read back in
+the `/node` line. XR18, firmware 1.26. (desk)
+
+| Token | Range and law | Points seen (OSC value: printed) | Spelling |
+|---|---|---|---|
+| threshold | -60 to 0 dB, linear, 0.5 dB steps | 0: `-60.0`, 0.25: `-45.0`, 0.5: `-30.0`, 0.75: `-15.0`, 0.9917: `-0.5`, 1: `0.0` | one decimal, zero unsigned |
+| ratio | integer index 0-11 into `1.1 1.3 1.5 2.0 2.5 3.0 4.0 5.0 7.0 10 20 100` | every index | one decimal up to 7.0, then no decimal (`10`, `20`, `100`) |
+| knee | 0 to 5, linear | 0: `0`, 0.2: `1`, 0.4: `2`, 0.6: `3`, 1: `5` | integer |
+| makeup gain | 0 to 24 dB, linear | 0: `0.00`, 0.25: `6.00`, 0.2708: `6.50`, 0.5: `12.0`, 1: `24.0` | two decimals below 10, one from 10 |
+| attack | 0 to 120 ms, linear | 0: `0`, 0.0833: `10`, 0.25: `30`, 0.5: `60`, 1: `120` | integer |
+| hold | 0.02 to 2000 ms, log | 0: `0.02`, 0.25: `0.36`, 0.54: `10.0`, 1: `2000` | as printed |
+| release | 5 to 4000 ms, log | 0: `5`, 0.25: `27`, 0.51: `151`, 0.75: `752`, 1: `4000` | integer |
+| mix | 0 to 100 %, 2 % steps | 0: `0`, 0.02: `2`, 0.1: `10`, 0.12: `12`, 0.3: `30`, 0.5: `50`, 0.98: `98`, 1: `100` | integer |
+
+- Mix moves in 2 % steps, not the 5 % steps of the X32 table. 0.12 and 0.98 were kept as written. 0.05, halfway
+  between two steps, was stored as 0.04 and printed `4`. (desk)
+- Threshold, ratio, knee, makeup, attack, hold and release print the same values as the X32 table in
+  [`behringer/x32/references/FORMAT.md`](../../x32/references/FORMAT.md). Ratio spells 10, 20 and 100 with no
+  decimal here. (desk)
+- Mode, detector, envelope, key source and auto were not moved. (unconfirmed)
