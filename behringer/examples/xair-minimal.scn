@@ -1,0 +1,12 @@
+/ch/01/config "Kick" 1 In01 U01
+/ch/01/preamp +0.0 OFF OFF ON  83
+/ch/01/dyn ON COMP PEAK LOG -24.0 4.0 2 3.00 10 10.0 151 100 SELF OFF
+/ch/01/mix ON  -5.0 ON +0
+/ch/01/mix/01 -10.0 OFF POSTEQ +0
+/ch/01/mix/02 -10.0 OFF POSTEQ
+/ch/01/grp %0001 %0000
+/ch/02/config "Snare" 1 In02 U02
+/ch/02/mix ON  -7.5 ON +0
+/lr/config "" 6
+/lr/mix ON   0.0 +0
+/headamp/01 +32.0 OFF
