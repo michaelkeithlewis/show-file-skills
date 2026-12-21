@@ -41,4 +41,42 @@ the `/node` line. XR18, firmware 1.26. (desk)
 - Threshold, ratio, knee, makeup, attack, hold and release print the same values as the X32 table in
   [`behringer/x32/references/FORMAT.md`](../../x32/references/FORMAT.md). Ratio spells 10, 20 and 100 with no
   decimal here. (desk)
-- Mode, detector, envelope, key source and auto were not moved. (unconfirmed)
+- Mode, detector, envelope, key source and auto sit at tokens 1, 2, 3, 12 and 13: each moved alone on bus 6, whose
+  `/bus/6/dyn` line has the channel's layout. Seen spellings: `COMP`/`EXP`, `PEAK`/`RMS`, `LOG`/`LIN`, `SELF`/`Ch01`,
+  `OFF`/`ON`. On a channel they were not moved. (desk)
+
+## Node token order
+
+Each address below was changed alone on the XR18 (channel 16, return 4, bus 6, DCA 4, FX send 4), the `/node` line
+was read to see which token moved, and the value was put back and read again. Tokens are named by the OSC address
+that moved them. Firmware 1.26, 2026-12-20. Only one strip of each kind was moved; the others share its line
+shape. (desk)
+
+| Node | Tokens from 0 |
+|---|---|
+| `/ch/NN/config` | `name`, `color`, `insrc`, `rtnsrc` (`"" 0 In16 U16`) |
+| `/rtn/N/config`, `/rtn/aux/config` | `name`, `color`, `rtnsrc` (`U0708`) |
+| `/bus/N/config`, `/lr/config`, `/dca/N/config`, `/fxsend/N/config` | `name`, `color` |
+| `/ch/NN/preamp` | `rtntrim`, `rtnsw`, `invert`, `hpon`, `hpf` |
+| `/rtn/N/preamp` | `rtntrim`, `rtnsw` |
+| `/ch/NN/gate` | `on`, `mode`, `thr`, `range`, `attack`, `hold`, `release`, `keysrc` |
+| `/ch/NN/gate/filter`, `/ch/NN/dyn/filter` | `on`, `type`, `f` (type prints a Q such as `3.0`, or `LC6`) |
+| `/ch/NN/dyn`, `/bus/N/dyn` | as in the compressor section above |
+| `/ch/NN/insert`, `/bus/N/insert` | `on`, `sel` (`OFF`, `Fx1A` ...) |
+| `/ch/NN/eq` | `on` |
+| `/bus/N/eq` | `on`, `mode` (`PEQ`, `GEQ`) |
+| `/ch/NN/eq/B`, `/bus/N/eq/B` | `type`, `f`, `g`, `q` (band 1 moved on each) |
+| `/ch/NN/mix`, `/rtn/N/mix`, `/bus/N/mix` | `on`, `fader`, `lr`, `pan` |
+| `/ch/NN/mix/01`, `03`, `05`, and the same on returns | `level`, `grpon`, `tap`, `pan` |
+| `/ch/NN/mix/02`, `04`, `06`, `07` to `10` | `level`, `grpon`, `tap` |
+| `/ch/NN/grp` | `dca`, `mute`: `%` then bits, rightmost bit group 1 |
+| `/ch/NN/automix` | `group` (`OFF`, `X` ...), `weight` |
+| `/dca/N` | `on`, `fader` |
+
+- Colour is a number on X-Air (`0`, `3`, `6`), not the X32's colour codes. No config line has an icon. (desk)
+- The even send of a pair has a tap of its own in the file: `/ch/16/mix/02/tap` moved token 2 of the even line.
+  On the X32 the even send has none. Whether the mixer uses it apart from the odd tap was not measured. Only the
+  odd send carries pan. (desk)
+- Sends 07 to 10 carry no pan: `/ch/16/mix/07/pan` does not answer. (desk)
+- `/headamp/NN`, `/lr/mix`, `/lr/dyn`, `/lr/insert`, the returns' EQ and groups, the buses' groups and dynamics
+  filter, `/fx/*`, `/routing/*` and `/config/*` were not moved. The reader gives their tokens unnamed. (unconfirmed)
