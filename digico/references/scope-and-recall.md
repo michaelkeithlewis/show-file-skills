@@ -174,7 +174,7 @@ A live value takes the snapshot's value when all three allow it:
 A replay of this rule matched five recalls fired and saved on a Quantum 112, value for value and name for name.
 
 - The EQ safe does not keep the filters on the Quantum 112 (on an SD console it does: "SD consoles" below). An EQ-safed channel kept its EQ but took the snapshot's HPF. With only the EQ out of the snapshot's scope, the EQ stayed and the HPF came from the snapshot. The filters are a column of their own.
-- Control group membership (the fader's `(0c, 04, 0)` bits and the control groups' module `0a`) comes back only with the misc switch CG Members.
+- Control group membership (the fader's `(0c, 04, 0)` bits and the control groups' module `0a`) comes back only with the misc switch CG Members. Then it comes back on every strip, in both directions: after an update, one input left control group 1 and another joined control group 2, and the recall put the first back in and took the second out (Quantum 112 V2242 program, a save before and after the recall).
 - FX units and Spice Rack slots need their own Global Scope bit (module `15`, module `1f`), no unit safe, and the snapshot's scope.
 
 ## Names on a recall
