@@ -281,7 +281,13 @@ Not proven:
 
 ## Graphic EQs, Spice Rack, nodal
 
-- Graphic EQ units (kind 11, module `0f`): `07` the 32 band gains, low first, 15 Hz to 20 kHz; `02` in; `00` a reference back to the bus (`07 00 01 05` for aux slot 1); `05` gang. A unit sits on a bus through the bus's insert (08, 00) and (08, fe). A stereo bus takes two ganged units, one on the bus's insert A and one on its right leg's, each pointing back at its own leg, `05` = 1.0 on both (one-change saves).
+- Graphic EQ units (kind 11, module `0f`): `07` the 32 band gains, low first, 15 Hz to 20 kHz; `02` in; `3c` trim in dB; `00` the source, the insert that feeds the unit (below); `05` the gang number, 0 for none. A unit sits on a bus through the bus's insert (08, 00) and (08, fe). A stereo bus takes two ganged units, one on the bus's insert A and one on its right leg's, each pointing back at its own leg, `05` = 1.0 on both (one-change saves).
+- The source (0f, 00) is a route, `<tap> <side> <index> <type>`, with the taps of any insert send. `07 00 01 05` for aux slot 1 is the SD tap of insert A. Quantum 112 V2242 program: `08 00 00 05` for insert A of aux slot 0, `08 10 01 05` for insert B of aux slot 1. SD12 V2242 program: `07 00 00 05` for insert A of aux slot 0, `05 00 00 10` for insert B of matrix output slot 0.
+- The insert's send (08, fe) and return (08, 00) both hold `00 00 nn 11`, nn = the unit's slot, on band 0 for insert A and band 1 for insert B. The program leaves the insert's in switch (08, 02) off (both programs, saves).
+- The gang number: the pair of a stereo bus came as gang 1 in a session with no graphic EQ gang, and a gang made by hand after it as gang 2. Units with one number move together: +6 dB at 1 kHz on one unit of the pair is on the other in the save (Quantum 112 V2242 program).
+- On an input a unit sits as on a bus. A stereo input takes two ganged units. Its insert names the first, and the second has the same input as its source with side `01`: `08 00 00 01` and `08 01 00 01` (Quantum 112 V2242 program, saves).
+- Setting the inserts back to Nothing clears the sources, the sends and returns, and the gang of a stereo pair (Quantum 112 V2242 program, saves).
+- Written by bytes, with the inserts on: one unit on a mono aux, a ganged pair on a stereo group's insert B and one on a matrix output, with band gains and a trim. The Quantum 112 V2242 program showed them, and the save holds every value. The insert on the aux was in the current mix only, not in the snapshot: a recall took it off and cleared the unit's source, and the two inserts that the snapshot holds stayed. So a unit on an insert has to go into each snapshot that recalls Inserts.
 - Spice Rack (kind 18, module `1f`): `3f` stereo (every session read).
 - Nodal nodes (Quantum), one-change saves: one kind 14 object per node with its own EQ (`04`) and dynamics (`05`), named like "Ch 5 > Aux 4"; a label in the `d1` group; and an entry in the table that ends section 211: two zero bytes, u16 length (4 per node), then per node the send module (02), its band (the aux slot), the source slot and kind. "Ch 5 > Aux 4" is `02 03 04 01`. An idle node is all zero.
 
@@ -387,7 +393,6 @@ Not decoded yet:
 - Aux sets (kind 09, module `21`) and monitoring (kind 08, module `18`).
 - FX unit per-type params beyond `FORMAT.md`. Spice Rack insertion on a strip.
 - A stereo input as a matrix source.
-- The leading `07` of the graphic EQ back-reference; (0f, 05) values 0, 1, 3 and (0f, 3c).
 - Which 8-band bus EQ band takes which type.
 - Optocore loop settings; Copy Audio limits.
 - Macros: Astral, OSC OFF, the send level scale, other Quantum key banks.
