@@ -166,7 +166,7 @@ SD12 at V2242 (editor default) and V1619 (sample session). The keys and rules ar
 
 ## What we don't know
 
-- Whether a real console processes input paths past the dialog limit: no console test has been run.
+- Whether a real SD console processes input paths past the dialog limit: no SD console test has been run. A real Quantum 112 does ([`engine-findings.md`](../references/engine-findings.md), "A file over the path limit").
 - SD7 Theatre and Broadcast extensions: not tested.
 - Snapshot scope and recall ([`scope-and-recall.md`](../references/scope-and-recall.md), "SD consoles"): one recall on an SD9 show in the SD9 V2242 program held to the rule, with the EQ safe keeping the filters. Other SD consoles, scope edits, store and update: not tested.
 - The bit test on a plain SD11 with an SD11i file: only SD12 was tested.
