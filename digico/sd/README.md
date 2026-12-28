@@ -76,7 +76,7 @@ The table above shows what `consoles.py` allows today. This table shows what the
 - Insert A has a fixed point. Insert B is pre-fader, or post-fader with module `0c` param `e1` = 1.0.
 - SD9 and SD11 take one insert per channel. The SD9 V2242 editor drops insert A on load (route, on, and the destination's source) when a file gives a channel both inserts. Insert B switched on next to a routed or switched-on insert A does the same. The manual gives the same rule for SD11.
 - Post-fader insert B: at most 32 channels (manual), mono only. The SD12 V2242 editor drops a stereo post-fader insert on load. The `0c` tap is proven on V2242 only, and no real session holds one.
-- Tap bytes at the destination: `07` for insert A, `05` for insert B pre-fader, `0c` for insert B post-fader, then `<side> <idx> 01`.
+- Tap bytes at the destination: `07` for insert A, `05` for insert B pre-fader, `0c` for insert B post-fader, then `<side> <idx> 01`. A graphic EQ on a bus insert holds the same taps with the bus's index and type: `07` for insert A of an aux, `05` for insert B of a matrix output (SD12 V2242 program, a save).
 - Insert B pre-fader taps `04` instead of `05` on a channel with `(04, 81, 0)` = 1.0, the dynamics-before-EQ switch. The SD12 V2242 and V1619 editors rewrite a tap that does not match the switch on load. Update the tap when the switch changes.
 
 ### Contributed notes
@@ -211,3 +211,4 @@ SD12 at V2242 (editor default) and V1619 (sample session). The keys and rules ar
 - 2026-10-18, SD7, SD8, SD9, SD10 and SD11 offline editors (versions not recorded), sessions saved by each editor (11, 4, 10, 10 and 79 files) re-export byte-identical with no edit.
 - 2026-11-11, SD10 V2242 offline program: a Quantum 112 show written for the SD10 broke five strips (black EQ graphs, an access violation opening the EQ). Of twelve files written to find the cause, the eight with the Mustard view (2) in the bank broke and the four with 0 worked. SD12 and SD9 V2242 programs: the same banks loaded and were kept on save. Ported to "Fader banks" above and to `references/engine-findings.md`.
 - 2026-12-06, SD7, SD8, SD9, SD10, SD11 and SD12 offline editors V2242, contributor notes: 96 kHz MADI rack size, SD8 matrix inputs, shelves and bus filters, per-kind safes, device types, SDfx label engine and controls, snapshot scope byte, 8-band bus sets, from one-change saves and loads.
+- 2026-12-13, SD12 V2242 offline program, a plain SD12 session: graphic EQs put on insert A of a mono aux, a stereo aux and an input, and on insert B of a matrix output, then saved. The taps are under "Inserts"; the rest is in `references/session-structure.md`.
