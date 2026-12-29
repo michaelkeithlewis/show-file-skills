@@ -70,6 +70,10 @@ details.
 - Output source type `1B` (Mono Wedge) takes index 0 only: `1B 00 01` stopped Director at recall with "SourceType out of range: Type 27, Num: 1" (Avantis Director V2.02 load, 2026-11-06).
 - `Ultra FX Send Mixer` (1 + 8 x 29 bytes) and `Ultra FX Return Mixer` loaded as written: a send at -0.1 dB and a return at -7.3 dB read back (Avantis Director V2.02 load, 2026-11-04).
 
+- `Channel Mapper` records 320-351 are the Virtual SoundCheck active bytes, 352 the port and socket range, 545-802 the mixes' external inputs, 803-858 the mono group insert returns, 1238-1241 Talk to PAFL (`references/patch-and-io.md`; field order checked against real shows, converted shows loaded in Director, 2026-11-01).
+- The Avantis Dyn8 unit block holds the dLive fields in another order (`references/patch-and-io.md`; Director loads both ways and a 12 of 12 round trip, 2026-11-01).
+- Output patch, inserts, Dyn8 units and side chain filters translate both ways (`references/translate-dlive.md`; Director loads, 2026-11-01). Not console-tested.
+
 ## What we don't know
 
 - Compressor model 10: these notes call it CompStortion, and the dLive notes call it the Distressor (`../dlive/references/format-processing.md`). The byte layout is not compared yet.
@@ -89,12 +93,12 @@ details.
 - Bridge-4 GEQ band Q away from flat (Q 4.33 flat, narrowing as gain rises); Bridge-3 GEQ preset recall on V2.01.
 - MixConfig [11] as the PAFL count (save-proven on dLive only), and which two buses the desk keeps back from the 56 (54 is not recall-tested).
 - Main section +7 (LCR switch candidate) and +9..10 (C level candidate); which `Mix Mixer` main record is which in a four-mono-main LCR+ show.
-- `Channel Mapper` records 320-352 (`01 01 01` on 320-351; 352 varies), 605 and 686, mono group insert returns (probably 803-858), the AES outputs' sockets, and which rear sockets Local 13-16 are.
-- Which physical I/O Port each `Port B` head-amp slot is; the Virtual SoundCheck port.
+- The AES outputs' sockets, and which rear sockets Local 13-16 are.
+- Which physical I/O Port each `Port B` head-amp slot is; whether Virtual SoundCheck port byte 0 is I/O Port 1 (`Channel Mapper` record 352, 0 in every show seen).
 - Peak Limiter 76 attack and release and Mighty release laws; the OptTronik emphasis filter; the low pass key filter's shelf state.
 - Dual Expander fields; a Ducker threshold moved off its preset.
 - Mix insert In switch; Main 03/04 insert records; a stereo mix on an FX rack.
-- Dyn8 unit contents on Avantis; DEEP preamp model blocks; Source Select Controllers; `Output Socket Polarity`.
+- The Dyn8 side chain source strip type on Avantis (0 in every show seen); DEEP preamp model blocks; Source Select Controllers; `Output Socket Polarity`.
 - Ultra FX send masters and return fader and mute.
 - The second PAFL's fields in `PAFLSettings.dat` ([21..41] look like a copy); fields [1], [7], [8], [45].
 - AMM per-input priority and chair, byte [539] (moves with Chair Sensitivity and Duck Level); the signal generator Sine code (0 by elimination); meter attack and release laws; `MeteringSourcesGlobal.dat`; RTA.
@@ -111,6 +115,8 @@ details.
 2026-11-07, Avantis Director V2.01 offline: one-change saves settled the PEQ width coding, the FX rack count and name length, and the 16-character show name limit.
 
 2026-12-06, Avantis Director V1.30 and V2.02 offline, contributor notes: Recall Filter and Global Scene Safes, what a recall moves, the V1.30 bus budget, Embedded Scene Recall, DCA, LCR, soft key and cue list records, from one-change saves, recalls and loads.
+
+2026-11-01 and 2026-11-02, Avantis Director and dLive Director V2.12 offline: Channel Mapper gaps (Virtual SoundCheck bytes, mix external inputs, Talk to PAFL), the Avantis Dyn8 block order, and the translation of output patch, inserts, Dyn8, side chain filters, talkback, PAFL and Virtual SoundCheck. Director loads and round trips; preamps on I/O Port boxes, talkback, PAFL and Virtual SoundCheck still need a console.
 
 ## Credits
 
