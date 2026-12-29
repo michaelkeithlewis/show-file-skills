@@ -143,3 +143,59 @@ main, mono matrix, stereo matrix: each the bus type plus 9), 19 FX rack output, 
 - **`Global Direct Outputs`** (6 bytes, factory `02 07 00 01 00 00`): +1 tap point 00 Post Preamp, 01 Post LPF,
   02 Post Gate, 03 Post Ins A Ret, 04 Post PEQ, 05 Post Comp, 06 Post Ins B Ret, 07 Post Delay; +2 Follow Fader;
   +3 Follow Mute; +4 probably Follow Total Main Gain. One point for the whole desk. [seen in every file]
+
+## Channel Mapper gaps and Dyn8 units (Konverter Konrad 1.9 to 1.15)
+
+Proof in brackets. "field order" means: read from the order in which Director writes the block, then checked
+against the offsets in real Avantis and dLive shows. "Director load" means: a converted show with these records
+rewritten opened in Avantis Director or dLive Director V2.12 offline with the patch shown as written
+(2026-11-01). Nothing in this section was changed alone in a one-change save.
+
+### Bridge-4 records the table above leaves open
+
+Record r sits at payload offset 1 + 3r.
+
+| Records (Bridge-4) | What | Proof |
+|---|---|---|
+| 320-351 | Virtual SoundCheck active, one byte per input, 96 bytes. They are not 3-byte records, which is why each reads `01 01 01` | field order |
+| 352 | Virtual SoundCheck `[port][first socket - 1][last socket]`, the same three bytes dLive keeps (`../../dlive/references/format-patch.md`). The port byte is 0 in every Avantis show seen; reading 0 as I/O Port 1 is unconfirmed | field order, port unconfirmed |
+| 545-802 | external inputs of the mixes, 258 records: mono groups 56, stereo groups 28, mono auxes 56, stereo auxes 28, mains 6, mono matrices 56, stereo matrices 28. Records 605 and 686 fall in here | field order |
+| 803-858 | mono group insert returns. The mix insert returns use the same seven-part order as 545-802, so the block runs 803-1060 and ends right before Local out 1 | field order |
+| 1238-1241 | Talk to PAFL, four records. Bridge-5 puts its 16 Ultra FX rack inputs in front of them | field order |
+| 1570-1573 | USB, four records | field order |
+| 1574-1829 | 256 records of an I/O module table (`ModMini` in Director), empty in every show. These are the 256 records Bridge-5 drops | field order |
+
+### Source types
+
+- `12` is the mono group insert send. It completes the run `12`-`18` (mono group, stereo group, mono aux,
+  stereo aux, main, mono matrix, stereo matrix), each the bus type plus 9. [field order; a mono group insert is
+  not load-tested]
+- `1A` is an FX send, `1B` the wedge bus and `1E` the IEM bus. [field order]
+- dLive uses the same list three higher up to dLive `21` and four higher from dLive `26`: its socket types
+  are 00 MixRack, 01 Surface, 02-04 I/O Port 1-3, 05/06 DX 1/2 and DX 3/4, against Avantis 00 Local,
+  01/02 I/O Port 1/2, 03 SLink. So direct out is `04` on Avantis and `07` on dLive, PAFL `10` and `13`,
+  FX rack output `19` and `1C`, the Virtual SoundCheck port `22` and `26`, a Dyn8 output `23` and `27`,
+  the Virtual SoundCheck record send `24` and `28`. [Director load in both directions]
+
+### Dyn8 unit block on Avantis
+
+`Dynamics Unit NN`, 140 bytes, version byte 1. It holds the same fields as the dLive block (version 2,
+`../../dlive/references/format-fx.md`) in another order:
+
+| | Avantis (version 1) | dLive (version 2) |
+|---|---|---|
+| Version | 0 | 0 |
+| Type | 1 | 1 |
+| Side chain switches, 8 bytes | 2-9 | 130-137 |
+| Bands wide, 8 bytes | 10-17 | 122-129 |
+| Side chain source: strip type, channel | 18, 19 | 138, 139 |
+| 60 parameter points, u16 | 20-139 | 2-121 |
+
+- The parameter points keep their order and their coding. Moving the four parts to the other layout and
+  setting the version byte is the whole translation. [Director load in both directions: units inserted on
+  inputs and on mixes showed their settings; round trip Avantis to dLive to Avantis gave 12 of 12 units back
+  byte for byte]
+- dLive Director's reader also accepts a version 1 block. [read from the reader, not load-tested]
+- The side chain source strip type follows the strip type table above, so dLive is one higher from mono
+  matrix on. It is 0 and 0 in every show seen, so that shift is not tested.
+- Avantis has 32 unit blocks and dLive 64. Units above 32 do not fit an Avantis.
